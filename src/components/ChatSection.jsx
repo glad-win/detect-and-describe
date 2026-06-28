@@ -64,7 +64,7 @@ const ChatSection = ({
               <button
                 onClick={sendFollowUp}
                 disabled={isChatLoading}
-                className="px-2 self-center text-gray-400 hover:text-gray-600 disabled:opacity-30 text-sm font-mono transition-colors cursor-pointer">
+                className="px-2 pb-2.5 self-end text-gray-400 hover:text-gray-600 disabled:opacity-30 text-sm font-mono transition-colors cursor-pointer">
                 <LuCornerDownLeft />
               </button>
             </div>
