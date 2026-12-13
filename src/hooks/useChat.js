@@ -4,12 +4,12 @@ const callGroq = async (messages) => {
   const response = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      messages,
-      model: "llama-3.1-8b-instant",
-      max_tokens: 1024,
-    }),
+    body: JSON.stringify({ messages }),
   });
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(body.error || `Request failed (${response.status})`);
+  }
   const completion = await response.json();
   return completion.choices[0].message.content;
 };
@@ -34,10 +34,9 @@ export const useChat = () => {
     setIsGroqLoading(true);
     const prompt = `What is a ${predictions[0].className}?`;
     setGroqPrompt(prompt);
-    const systemMessage = { role: "system", content: "Answer in two short sentences." };
     const userMessage = { role: "user", content: prompt };
     try {
-      const content = await callGroq([systemMessage, userMessage]);
+      const content = await callGroq([userMessage]);
       setGroqResponse(content);
       setChatHistory([userMessage, { role: "assistant", content }]);
     } catch (error) {
@@ -58,15 +57,13 @@ export const useChat = () => {
     if (textareaRef.current) textareaRef.current.style.height = "auto";
     setIsChatLoading(true);
     try {
-      const content = await callGroq([
-        { role: "system", content: "Answer in two short sentences." },
-        ...updatedHistory,
-      ]);
+      const content = await callGroq(updatedHistory);
       setChatHistory([...updatedHistory, { role: "assistant", content }]);
     } catch (error) {
       console.error("Error fetching Groq response:", error);
+    } finally {
+      setIsChatLoading(false);
     }
-    setIsChatLoading(false);
   };
 
   return {

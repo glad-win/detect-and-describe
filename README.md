@@ -8,7 +8,7 @@ Upload an image and three models run in sequence:
 
 - **COCO-SSD** — detects objects in the image and marks where they are
 - **MobileNet** — classifies each one to figure out exactly what it is
-- **Groq (Llama 3.1)** — explains what it found and answers your questions
+- **GPT-OSS 20B via Groq** — explains what it found and answers your questions
 
 ## Setup
 
